@@ -1,0 +1,238 @@
+/* Small improvements layered on top of the original stylesheet. */
+
+:root {
+  --focus: #c12b35;
+}
+
+/* ---------- skip link ---------- */
+.skip-link {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 999;
+  transform: translate(-50%, -160%);
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 11px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- reading progress ---------- */
+.read-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.read-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.12s linear;
+}
+
+/* ---------- copy email ---------- */
+.hero-actions .copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: #625d56;
+  font: 700 11px var(--sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-actions .copy-email:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 120;
+  transform: translate(-50%, 20px);
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 12px var(--sans);
+  letter-spacing: 0.02em;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- keyboard focus ---------- */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.portfolio-shell [tabindex="-1"]:focus,
+.portfolio-shell [tabindex="-1"]:focus-visible {
+  outline: 0;
+}
+
+/* ---------- image lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 22px clamp(14px, 4vw, 48px);
+  background: rgba(18, 17, 16, 0.975);
+  backdrop-filter: blur(6px);
+  color: var(--paper);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.lightbox-count {
+  font: 700 10px var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff9a9f;
+}
+
+.lightbox-close {
+  border: 1px solid rgba(245, 244, 237, 0.45);
+  background: transparent;
+  color: var(--paper);
+  font: 700 11px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(245, 244, 237, 0.14);
+  border-color: var(--paper);
+}
+
+.lightbox-figure {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lightbox-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #e9e7df;
+}
+
+.lightbox-caption {
+  margin: 0;
+  padding: 14px 0 4px;
+  color: #d9d4cc;
+  font: 400 12px/1.6 var(--sans);
+  text-align: center;
+}
+
+.lightbox-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 0 4px;
+}
+
+.lightbox-nav button {
+  border: 1px solid rgba(245, 244, 237, 0.35);
+  background: transparent;
+  color: var(--paper);
+  font: 700 11px var(--sans);
+  letter-spacing: 0.08em;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-nav button:hover {
+  background: rgba(245, 244, 237, 0.14);
+  border-color: var(--paper);
+}
+
+.lightbox-nav button[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+body.has-lightbox {
+  overflow: hidden;
+}
+
+/* ---------- graceful image fallback ---------- */
+.proof-image-frame.is-missing::after,
+.credential-image.is-missing::after {
+  content: "Image not available right now";
+  padding: 10px 14px;
+  color: #625d56;
+  font: 700 10px var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .lightbox,
+  .read-progress span {
+    transition: none;
+  }
+}
