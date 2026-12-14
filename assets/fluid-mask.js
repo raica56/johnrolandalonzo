@@ -34,10 +34,10 @@
 
   // Soft colour pools. Values are fractions of the portrait box.
   var POOLS = [
-    { x: 0.30, y: 0.72, r: 0.62, vx: 0.010, vy: -0.006, color: '193, 43, 53', alpha: 0.18 },
-    { x: 0.72, y: 0.38, r: 0.55, vx: -0.008, vy: 0.009, color: '193, 43, 53', alpha: 0.12 },
-    { x: 0.55, y: 0.86, r: 0.50, vx: 0.006, vy: 0.005, color: '36, 33, 31', alpha: 0.06 },
-    { x: 0.14, y: 0.30, r: 0.46, vx: 0.007, vy: 0.008, color: '240, 218, 211', alpha: 0.34 }
+    { x: 0.30, y: 0.72, r: 0.62, vx: 0.010, vy: -0.006, color: '193, 43, 53', alpha: 0.30 },
+    { x: 0.72, y: 0.38, r: 0.55, vx: -0.008, vy: 0.009, color: '193, 43, 53', alpha: 0.20 },
+    { x: 0.55, y: 0.86, r: 0.50, vx: 0.006, vy: 0.005, color: '36, 33, 31', alpha: 0.10 },
+    { x: 0.14, y: 0.30, r: 0.46, vx: 0.007, vy: 0.008, color: '240, 218, 211', alpha: 0.55 }
   ];
 
   var pools = POOLS.map(function (p) {
