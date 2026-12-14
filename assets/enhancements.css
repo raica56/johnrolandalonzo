@@ -236,3 +236,32 @@ body.has-lightbox {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Fluid mask over the hero portrait (assets/fluid-mask.js)
+   The canvas sits above the photo but under the note and caption.
+   ------------------------------------------------------------------ */
+.fluid-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-portrait img {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-portrait:before {
+  z-index: 2;
+}
+
+.portrait-note,
+.hero-portrait figcaption {
+  position: relative;
+  z-index: 3;
+}
