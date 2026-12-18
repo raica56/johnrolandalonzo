@@ -217,6 +217,80 @@ body.has-lightbox {
   overflow: hidden;
 }
 
+/* ---------- footer bar ---------- */
+.portfolio-footer {
+  background: #222 !important;
+  color: #fff !important;
+  font-family: var(--serif) !important;
+}
+
+.portfolio-footer .footer-column h2,
+.portfolio-footer .footer-column a,
+.portfolio-footer .footer-column span,
+.portfolio-footer .footer-brand,
+.portfolio-footer .footer-brand span,
+.portfolio-footer p {
+  color: #fff !important;
+  font-family: var(--serif) !important;
+}
+
+.portfolio-footer .footer-column h2 {
+  color: #aaa !important;
+  font-family: var(--sans) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+/* ---------- footer CTA section ---------- */
+.footer-cta-panel {
+  background: #f9f8f1;
+}
+
+.footer-contact-button {
+  border: 3px solid var(--ink) !important;
+  border-radius: 12px !important;
+  background: #f9f8f1 !important;
+  color: var(--ink) !important;
+  font: 500 21px/1.2 var(--serif) !important;
+  box-shadow: 0 10px 28px rgba(36, 33, 31, 0.18) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
+}
+
+.footer-contact-button:hover {
+  background: #fffef7 !important;
+  transform: translate(-50%, -3px) !important;
+  box-shadow: 0 18px 40px rgba(36, 33, 31, 0.26) !important;
+}
+
+.footer-contact-button:focus-visible {
+  box-shadow: 0 18px 40px rgba(36, 33, 31, 0.26) !important;
+  transform: translate(-50%, -3px) !important;
+}
+
+/* ---------- footer dinosaur image ---------- */
+.footer-dino-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  animation: footer-dino-bob 3.6s ease-in-out infinite;
+}
+
+@keyframes footer-dino-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-dino-image {
+    animation: none;
+  }
+}
+
 /* ---------- graceful image fallback ---------- */
 .proof-image-frame.is-missing::after,
 .credential-image.is-missing::after {
