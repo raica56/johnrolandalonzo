@@ -1,0 +1,187 @@
+/* ui-refresh.css — visual polish layered on top of style.css and enhancements.css */
+
+/* ---------- smoother base motion ---------- */
+.portfolio-shell a,
+.portfolio-shell button {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.22s ease,
+    opacity 0.2s ease;
+}
+
+/* ---------- sticky header with blur ---------- */
+.site-header {
+  transition: background-color 0.25s ease, backdrop-filter 0.25s ease,
+    box-shadow 0.25s ease, padding 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(245, 244, 237, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(36, 33, 31, 0.08);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* ---------- section headings accent ---------- */
+.section-label,
+.eyebrow {
+  letter-spacing: 0.14em;
+}
+
+h2.section-heading,
+.services-heading,
+.skills-heading,
+.experience-heading,
+.credentials-heading,
+.proof-heading,
+.packages-heading,
+.tools-heading,
+.approach-heading {
+  position: relative;
+  display: inline-block;
+}
+
+/* ---------- cards: hover lift + shadow ---------- */
+.service-card,
+.skill-card,
+.credential-card,
+.experience-card,
+.proof-card,
+.package-card,
+.education-card {
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.28s ease, border-color 0.28s ease;
+  will-change: transform;
+}
+
+.service-card:hover,
+.skill-card:hover,
+.credential-card:hover,
+.experience-card:hover,
+.proof-card:hover,
+.package-card:hover,
+.education-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(36, 33, 31, 0.14);
+}
+
+/* ---------- images: gentle zoom on hover ---------- */
+.proof-image-frame img,
+.credential-image,
+.proof-full-image img {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.proof-card:hover .proof-image-frame img,
+.credential-card:hover .credential-image,
+.proof-full-image-link:hover img {
+  transform: scale(1.04);
+}
+
+/* ---------- buttons: micro-interaction ---------- */
+.contact-button,
+.footer-contact-button,
+.bite-replay {
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-button:hover,
+.footer-contact-button:hover {
+  transform: translateY(-2px);
+}
+
+.contact-button:active,
+.footer-contact-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---------- link underline slide ---------- */
+.text-link,
+.footer-column a,
+.back-to-top {
+  position: relative;
+}
+
+.text-link::after,
+.footer-column a::after,
+.back-to-top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.text-link:hover::after,
+.footer-column a:hover::after,
+.back-to-top:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- hero status dot pulse ---------- */
+.live-dot {
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(193, 43, 53, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(193, 43, 53, 0); }
+}
+
+/* ---------- hero portrait subtle float ---------- */
+.hero-portrait img {
+  animation: portrait-float 6s ease-in-out infinite;
+}
+
+@keyframes portrait-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ---------- stats counter feel ---------- */
+.stat {
+  transition: transform 0.25s ease;
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-shell a,
+  .portfolio-shell button,
+  .service-card,
+  .skill-card,
+  .credential-card,
+  .experience-card,
+  .proof-card,
+  .package-card,
+  .education-card,
+  .proof-image-frame img,
+  .credential-image,
+  .proof-full-image img,
+  .contact-button,
+  .footer-contact-button,
+  .live-dot,
+  .hero-portrait img,
+  .stat {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .site-header.is-scrolled {
+    backdrop-filter: none;
+  }
+}
