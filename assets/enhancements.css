@@ -335,6 +335,23 @@ body.has-lightbox {
   100% { transform: translateY(-8px) rotate(1.5deg) scale(1.03); }
 }
 
+/* ---------- footer dinosaur jumping in joy (on hover of Let's work together) ---------- */
+.footer-dino-wrapper.is-excited {
+  animation: footer-dino-joy 0.55s infinite;
+}
+
+@keyframes footer-dino-joy {
+  0%   { transform: translate3d(-50%, 0, 0) scale(1); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  40%  { transform: translate3d(-50%, -46px, 0) scale(1.07); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  100% { transform: translate3d(-50%, 0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-dino-wrapper.is-excited {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .footer-dino-wrapper.is-excited .footer-dino-image {
     animation: none;
